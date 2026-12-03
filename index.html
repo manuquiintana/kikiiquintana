@@ -25,7 +25,7 @@ PICTURE: el collage de polaroids de El Golfet y Vilassar con su nombre escrito a
 COLOUR and TYPE: papel #f5efe4, tinta de birome #26324a, lápiz #6a6258, cintas pastel (rosa, salvia, cielo, arena) / Nothing You Could Do + Courier Prime + Hanken Grotesk.
 LAYOUT: páginas de diario asimétricas; pestañas de cuaderno como navegación; tickets como botones.
 */
-:root{color-scheme:light;
+:root{color-scheme:light;--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 --paper:#f5efe4;--paper2:#efe6d6;--pen:#26324a;--pencil:#655d53;--line:rgba(38,50,74,.13);
 --rosa:#f0c8bf;--salvia:#cadbc4;--cielo:#c7dbe7;--arena:#ead9b8;--amarillo:#f6e6a6;
 --hand:'Nothing You Could Do',cursive;--type:'Courier Prime','Courier New',monospace;--f:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -35,7 +35,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:40px;overflow-x:clip}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;color:var(--pen);font:400 17px/1.6 var(--f);overflow-x:clip;
  background-color:var(--paper);
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+ background-image:var(--noise)}
 ::selection{background:var(--rosa)}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -118,7 +118,7 @@ html[data-name=delfi] .name{font-size:clamp(5.4rem,2.2rem + 10.4vw,12.4rem)}
 .stub b{font-size:22px}
 
 /* section scaffolding */
-section.pg{position:relative;padding:clamp(36px,5vw,76px) 0}
+section.pg{position:relative;padding:clamp(60px,6vw,92px) 0 clamp(48px,5vw,80px)}
 .ttl{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(22px,3vw,40px);position:relative}
 .ttl p{margin:0;max-width:34ch;color:var(--pencil);font-size:18px}
 .date-l{font-family:var(--type);font-size:13px;color:var(--pencil);display:block;margin-bottom:10px}
@@ -207,10 +207,27 @@ footer nav a{text-underline-offset:4px}
 footer nav a:hover{text-decoration-style:wavy}
 
 
+
+/* pages of the diary: each section its own paper */
+section.pg,footer{background-color:var(--bgc,var(--paper));background-image:var(--noise);overflow-x:clip}
+section.pg::before,footer::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background-color:var(--bgc,var(--paper));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='18' preserveAspectRatio='none'%3E%3Cpolygon points='0,18 0,9 12,6 22,10 35,4 48,8 60,3 74,9 88,5 101,10 115,4 128,8 140,2 155,9 168,5 182,10 196,4 210,8 224,3 240,9 240,18' fill='%23000'/%3E%3C/svg%3E") repeat-x 0 100%/240px 18px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='18' preserveAspectRatio='none'%3E%3Cpolygon points='0,18 0,9 12,6 22,10 35,4 48,8 60,3 74,9 88,5 101,10 115,4 128,8 140,2 155,9 168,5 182,10 196,4 210,8 224,3 240,9 240,18' fill='%23000'/%3E%3C/svg%3E") repeat-x 0 100%/240px 18px;pointer-events:none}
+#diario{--bgc:#fbf8f1;background-image:var(--noise),repeating-linear-gradient(transparent 0 33px,rgba(80,120,170,.15) 33px 34px)}
+#videos{--bgc:#efe3cf}
+#viajes{--bgc:#e8eff0;background-image:var(--noise),linear-gradient(rgba(80,120,170,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(80,120,170,.11) 1px,transparent 1px);background-size:240px 240px,28px 28px,28px 28px}
+#marga{--bgc:#e7eddf}
+#si{--bgc:#f6e7e1}
+#dias{--bgc:#f4efe6;background-image:var(--noise),radial-gradient(rgba(38,50,74,.16) 1.1px,transparent 1.6px);background-size:240px 240px,22px 22px}
+#numeros{--bgc:#ebdfca}
+#colabs{--bgc:#f7efd5}
+footer{--bgc:var(--paper)}
+.pgtag{position:absolute;top:-4px;left:var(--pad);z-index:3;font-family:var(--type);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pen);background:var(--tg,rgba(240,200,191,.9));padding:7px 16px 6px;rotate:-2deg;
+ clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 8%,100% 0,97% 20%,100% 45%,96% 70%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+.pgtag b{font-family:var(--hand);font-weight:400;font-size:16px;letter-spacing:0;text-transform:none;margin-left:6px}
+
 /* paper plane flight */
 main,footer{position:relative;z-index:1}
-.flight{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}
-.flight .trail{fill:none;stroke:var(--pencil);stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;opacity:.55}
+.flight{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2;overflow:visible;mix-blend-mode:multiply}
+.flight .trail{fill:none;stroke:var(--pencil);stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;opacity:.42}
 .plane{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:35;pointer-events:none;will-change:transform;display:none}
 .plane svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 6px rgba(60,45,30,.22))}
 .mo .plane{display:block}
@@ -249,6 +266,44 @@ main,footer{position:relative;z-index:1}
  .stats .hand{font-size:2.5rem}
  .sheet{rotate:0deg}
 }
+
+/* phone: built for one hand */
+@media(max-width:560px){
+ section.pg{padding:54px 0 40px}
+ .pgtag{font-size:11px;padding:6px 12px 5px}.pgtag b{font-size:15px}
+ h2.hand{font-size:2.5rem}
+ .ttl{gap:8px}.ttl p{font-size:16px}
+ .hero{padding:84px 0 18px}
+ .hero .sub{margin:22px 0 16px;font-size:1.1rem}
+ .hero .note{margin-bottom:16px}
+ .tkt{min-height:52px}
+ .coll{height:150vw;margin-top:8px}
+ .intro .wrap{gap:18px}.letter{font-size:1.1rem}.intro .post{justify-self:end;font-size:19px;max-width:220px}
+ /* videos: swipe like stories */
+ .vids{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:26px var(--pad) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .vids::-webkit-scrollbar{display:none}
+ .vids li,.vids li:nth-child(n){flex:0 0 76%;margin:0;width:auto;scroll-snap-align:center}
+ .vids li .pol{max-width:none}
+ .views{font-size:2.1rem;margin:18px 0 4px 6px}
+ .swipe{display:block!important}
+ .total{margin-top:14px}.total .hand{font-size:1.9rem}
+ /* trips: two photos side by side, stamps below */
+ .trip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.trip .t2{margin-top:30px}
+ .trip .pol{padding:8px 8px 0}.trip .pol figcaption{font-size:.95rem;padding:6px 2px 10px}
+ .stamps{gap:10px 12px;justify-content:center}.stamp{font-size:11px;padding:6px 9px}.stamp.round{width:84px;height:84px}
+ .trip-q{font-size:1.6rem;text-align:left;margin-left:0}
+ .marga{gap:22px}.marga .pol{max-width:300px;margin:0 auto}.marga .q{font-size:2.4rem;margin-bottom:12px}
+ .si .big{font-size:3.2rem}.si .ring{max-width:240px}.si .boda{max-width:300px;margin-top:-30px}
+ /* post-its: two per row */
+ .posts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+ .posts li{padding:16px 12px 18px;min-height:auto}.posts .hand{font-size:1.25rem;margin:6px 0 8px}.posts p{font-size:13.5px}
+ .sheet{padding:26px 16px 22px 34px}
+ .stats{gap:12px 16px}.stats span.hand{font-size:2.2rem}.stats li>span:not(.hand){font-size:12.5px}
+ .colab{gap:18px}.colab .pol{max-width:300px;margin:0 auto}
+ .stick li{font-size:17px}
+ .plane{width:42px;height:42px;margin:-21px 0 0 -21px}
+}
+.swipe{display:none;font-family:var(--hand);font-size:20px;color:var(--pencil);margin:-6px 0 0;text-align:right}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
 .hw{display:inline-block;height:1.334em;vertical-align:-0.397em;fill:currentColor;overflow:visible}.hwt{white-space:normal;word-spacing:.14em}
 </style>
@@ -298,7 +353,8 @@ main,footer{position:relative;z-index:1}
 </div>
 </div>
 </section>
-<section aria-label="Quién es" class="pg intro">
+<section aria-label="Quién es" class="pg intro" id="diario">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(240,200,191,.9)">pág. 01<b>querido diario</b></span>
 <div class="wrap">
 <div class="letter">
 <span class="date-l">Barcelona, 3 de diciembre de 2026</span>
@@ -311,6 +367,7 @@ main,footer{position:relative;z-index:1}
 </div>
 </section>
 <section aria-labelledby="t-v" class="pg" id="videos">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(246,230,166,.95)">pág. 02<b>videos</b></span>
 <div class="wrap">
 <div class="ttl"><h2 class="hand write" id="t-v"><span class="sr">Los que la rompieron</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:1.491em" viewbox="0 -959 1527 1366"><use href="#hw11" x="0"></use><use href="#hw6" x="701"></use><use href="#hw12" x="1131"></use></svg> <svg class="hw" style="width:1.374em" viewbox="0 -959 1407 1366"><use href="#hw13" x="0"></use><use href="#hw1" x="396"></use><use href="#hw2" x="972"></use></svg> <svg class="hw" style="width:1.006em" viewbox="0 -959 1030 1366"><use href="#hw14" x="0"></use><use href="#hw7" x="328"></use></svg> <svg class="hw" style="width:4.359em" viewbox="0 -959 4464 1366"><use href="#hw3" x="0"></use><use href="#hw6" x="486"></use><use href="#hw15" x="916"></use><use href="#hw16" x="1741"></use><use href="#hw4" x="2283"></use><use href="#hw2" x="2537"></use><use href="#hw3" x="2972"></use><use href="#hw6" x="3458"></use><use href="#hw17" x="3888"></use></svg></span></h2><p>Mis tres videos más vistos en TikTok. Dos son de Marga, que claramente es la que manda en casa.</p></div>
 <ol class="vids">
@@ -318,10 +375,12 @@ main,footer{position:relative;z-index:1}
 <li><a class="pol tape" data-drop="" href="https://www.tiktok.com/@kikiiquintana/video/7523508668369833238"><img alt="Kiki hablando a cámara en la tienda de paquetes perdidos" height="592" loading="lazy" src="img/paquetes.webp" width="410"/><span class="sr">Ver en TikTok:</span><span class="views nums"><span class="sr">381,2K vistas</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:2.752em" viewbox="0 -959 2818 1366"><use href="#hw44" x="0"></use><use href="#hw47" x="519"></use><use href="#hw19" x="1017"></use><use href="#hw30" x="1294"></use><use href="#hw40" x="1475"></use><use href="#hw9" x="2023"></use></svg> <svg class="hw" style="width:2.646em" viewbox="0 -959 2709 1366"><use href="#hw21" x="0"></use><use href="#hw4" x="531"></use><use href="#hw12" x="785"></use><use href="#hw22" x="1181"></use><use href="#hw7" x="1611"></use><use href="#hw12" x="2313"></use></svg></span></span><h3>La tienda de paquetes perdidos</h3><span class="meta nums">16,1K me gusta · 5.982 compartidos</span></a></li>
 <li><a class="pol tape" data-drop="" href="https://www.tiktok.com/@kikiiquintana/video/7627408085086211330"><img alt="Marga y otros perros jugando en un pipicán de Barcelona" height="592" loading="lazy" src="img/pipican.webp" width="410"/><span class="sr">Ver en TikTok:</span><span class="views nums"><span class="sr">238,9K vistas</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:2.862em" viewbox="0 -959 2931 1366"><use href="#hw40" x="0"></use><use href="#hw44" x="548"></use><use href="#hw47" x="1067"></use><use href="#hw30" x="1565"></use><use href="#hw46" x="1746"></use><use href="#hw9" x="2136"></use></svg> <svg class="hw" style="width:2.646em" viewbox="0 -959 2709 1366"><use href="#hw21" x="0"></use><use href="#hw4" x="531"></use><use href="#hw12" x="785"></use><use href="#hw22" x="1181"></use><use href="#hw7" x="1611"></use><use href="#hw12" x="2313"></use></svg></span></span><h3>Después de ese accidente…</h3><span class="meta nums">2.621 me gusta · 1.106 compartidos</span></a></li>
 </ol>
+<p aria-hidden="true" class="swipe">deslizá para ver más →</p>
 <div class="total"><span class="hand write nums"><span class="sr">+1 millón de vistas entre los tres!!</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:0.607em" viewbox="0 -959 622 1366"><use href="#hw18" x="0"></use><use href="#hw19" x="345"></use></svg> <svg class="hw" style="width:2.677em" viewbox="0 -959 2741 1366"><use href="#hw15" x="0"></use><use href="#hw4" x="825"></use><use href="#hw14" x="1079"></use><use href="#hw14" x="1407"></use><use href="#hw20" x="1735"></use><use href="#hw17" x="2165"></use></svg> <svg class="hw" style="width:0.956em" viewbox="0 -959 979 1366"><use href="#hw5" x="0"></use><use href="#hw2" x="544"></use></svg> <svg class="hw" style="width:2.646em" viewbox="0 -959 2709 1366"><use href="#hw21" x="0"></use><use href="#hw4" x="531"></use><use href="#hw12" x="785"></use><use href="#hw22" x="1181"></use><use href="#hw7" x="1611"></use><use href="#hw12" x="2313"></use></svg> <svg class="hw" style="width:2.307em" viewbox="0 -959 2362 1366"><use href="#hw2" x="0"></use><use href="#hw17" x="435"></use><use href="#hw22" x="1011"></use><use href="#hw3" x="1441"></use><use href="#hw2" x="1927"></use></svg> <svg class="hw" style="width:1.127em" viewbox="0 -959 1154 1366"><use href="#hw14" x="0"></use><use href="#hw6" x="328"></use><use href="#hw12" x="758"></use></svg> <svg class="hw" style="width:2.226em" viewbox="0 -959 2279 1366"><use href="#hw22" x="0"></use><use href="#hw3" x="430"></use><use href="#hw2" x="916"></use><use href="#hw12" x="1351"></use><use href="#hw23" x="1747"></use><use href="#hw23" x="2013"></use></svg></span></span><span class="type">desde una cuenta de 1.132 seguidores en TikTok</span></div>
 </div>
 </section>
 <section aria-labelledby="t-viajes" class="pg" id="viajes">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(199,219,231,.95)">pág. 03<b>viajes</b></span>
 <div class="wrap">
 <div class="ttl"><h2 class="hand write" id="t-viajes"><span class="sr">Días fuera de casa</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:2.124em" viewbox="0 -959 2175 1366"><use href="#hw24" x="0"></use><use href="#hw25" x="823"></use><use href="#hw7" x="1077"></use><use href="#hw12" x="1779"></use></svg> <svg class="hw" style="width:2.606em" viewbox="0 -959 2669 1366"><use href="#hw26" x="0"></use><use href="#hw1" x="470"></use><use href="#hw2" x="1046"></use><use href="#hw3" x="1481"></use><use href="#hw7" x="1967"></use></svg> <svg class="hw" style="width:0.956em" viewbox="0 -959 979 1366"><use href="#hw5" x="0"></use><use href="#hw2" x="544"></use></svg> <svg class="hw" style="width:2.304em" viewbox="0 -959 2359 1366"><use href="#hw27" x="0"></use><use href="#hw7" x="559"></use><use href="#hw12" x="1261"></use><use href="#hw7" x="1657"></use></svg></span></h2><p>Casa es Barcelona. El resto, donde me lleve el próximo vuelo.</p></div>
 <div class="trip">
@@ -342,6 +401,7 @@ main,footer{position:relative;z-index:1}
 </div>
 </section>
 <section aria-labelledby="t-marga" class="pg" id="marga">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(240,200,191,.9)">pág. 04<b>marga</b></span>
 <div class="wrap marga">
 <figure class="pol tape lift" data-drop=""><img alt="Marga, teckel negra y fuego, en brazos de Kiki" height="560" loading="lazy" src="img/marga.webp" style="aspect-ratio:1" width="514"/><figcaption><span class="sr">la reina de la casa 👑</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:1.006em" viewbox="0 -959 1030 1366"><use href="#hw14" x="0"></use><use href="#hw7" x="328"></use></svg> <svg class="hw" style="width:2.396em" viewbox="0 -959 2453 1366"><use href="#hw3" x="0"></use><use href="#hw2" x="486"></use><use href="#hw4" x="921"></use><use href="#hw17" x="1175"></use><use href="#hw7" x="1751"></use></svg> <svg class="hw" style="width:0.956em" viewbox="0 -959 979 1366"><use href="#hw5" x="0"></use><use href="#hw2" x="544"></use></svg> <svg class="hw" style="width:1.006em" viewbox="0 -959 1030 1366"><use href="#hw14" x="0"></use><use href="#hw7" x="328"></use></svg> <svg class="hw" style="width:2.304em" viewbox="0 -959 2359 1366"><use href="#hw27" x="0"></use><use href="#hw7" x="559"></use><use href="#hw12" x="1261"></use><use href="#hw7" x="1657"></use></svg> 👑</span></figcaption></figure>
 <div>
@@ -354,6 +414,7 @@ main,footer{position:relative;z-index:1}
 </div>
 </section>
 <section aria-labelledby="t-si" class="pg" id="si">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(202,219,196,.95)">pág. 05<b>el sí</b></span>
 <div class="wrap si">
 <div>
 <h2 class="big write nums" id="t-si"><span class="sr">12.09.2026 💍</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:3.845em" viewbox="0 -959 3937 1366"><use href="#hw19" x="0"></use><use href="#hw40" x="277"></use><use href="#hw41" x="825"></use><use href="#hw48" x="971"></use><use href="#hw46" x="1457"></use><use href="#hw41" x="1847"></use><use href="#hw40" x="1993"></use><use href="#hw48" x="2541"></use><use href="#hw40" x="3027"></use><use href="#hw45" x="3575"></use></svg> 💍</span></h2>
@@ -364,6 +425,7 @@ main,footer{position:relative;z-index:1}
 </div>
 </section>
 <section aria-labelledby="t-dias" class="pg" id="dias">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(234,217,184,.95)">pág. 06<b>un día cualquiera</b></span>
 <div class="wrap">
 <div class="ttl"><h2 class="hand write" id="t-dias"><span class="sr">Un día cualquiera</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:1.156em" viewbox="0 -959 1184 1366"><use href="#hw31" x="0"></use><use href="#hw17" x="608"></use></svg> <svg class="hw" style="width:1.465em" viewbox="0 -959 1500 1366"><use href="#hw5" x="0"></use><use href="#hw25" x="544"></use><use href="#hw7" x="798"></use></svg> <svg class="hw" style="width:4.896em" viewbox="0 -959 5014 1366"><use href="#hw27" x="0"></use><use href="#hw1" x="559"></use><use href="#hw7" x="1135"></use><use href="#hw14" x="1837"></use><use href="#hw13" x="2165"></use><use href="#hw1" x="2561"></use><use href="#hw4" x="3137"></use><use href="#hw2" x="3391"></use><use href="#hw3" x="3826"></use><use href="#hw7" x="4312"></use></svg></span></h2><p>Lo que vas a ver si me seguís: sin filtro y con bastante humor.</p></div>
 <ul class="posts">
@@ -375,6 +437,7 @@ main,footer{position:relative;z-index:1}
 </div>
 </section>
 <section aria-labelledby="t-num" class="pg" id="numeros">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(199,219,231,.95)">pág. 07<b>números</b></span>
 <div class="wrap">
 <div class="sheet" data-drop="">
 <div class="ttl" style="margin-bottom:34px"><h2 class="hand write" id="t-num"><span class="sr">Mis números</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:1.625em" viewbox="0 -959 1664 1366"><use href="#hw28" x="0"></use><use href="#hw4" x="1014"></use><use href="#hw12" x="1268"></use></svg> <svg class="hw" style="width:3.637em" viewbox="0 -959 3724 1366"><use href="#hw17" x="0"></use><use href="#hw39" x="576"></use><use href="#hw15" x="1152"></use><use href="#hw2" x="1977"></use><use href="#hw3" x="2412"></use><use href="#hw6" x="2898"></use><use href="#hw12" x="3328"></use></svg></span></h2><p class="type" style="font-size:14px">datos públicos de mis perfiles · el detalle de audiencia lo paso a pedido</p></div>
@@ -391,6 +454,7 @@ main,footer{position:relative;z-index:1}
 </div>
 </section>
 <section aria-labelledby="t-col" class="pg" id="colabs">
+<span aria-hidden="true" class="pgtag" style="--tg:rgba(202,219,196,.95)">pág. 08<b>colabs</b></span>
 <div class="wrap colab">
 <figure class="pol tape lift" data-drop=""><img alt="Kiki en el agua en Vilassar de Mar" height="863" loading="lazy" src="img/mar-vilassar.webp" width="641"/><figcaption><span class="sr">¿hacemos algo juntos?</span><span aria-hidden="true" class="hwt"><svg class="hw" style="width:4.206em" viewbox="0 -959 4307 1366"><use href="#hw35" x="0"></use><use href="#hw57" x="406"></use><use href="#hw7" x="960"></use><use href="#hw27" x="1662"></use><use href="#hw2" x="2221"></use><use href="#hw15" x="2656"></use><use href="#hw6" x="3481"></use><use href="#hw12" x="3911"></use></svg> <svg class="hw" style="width:1.779em" viewbox="0 -959 1822 1366"><use href="#hw7" x="0"></use><use href="#hw14" x="702"></use><use href="#hw29" x="1030"></use><use href="#hw6" x="1392"></use></svg> <svg class="hw" style="width:3.068em" viewbox="0 -959 3142 1366"><use href="#hw51" x="0"></use><use href="#hw1" x="186"></use><use href="#hw17" x="762"></use><use href="#hw22" x="1338"></use><use href="#hw6" x="1768"></use><use href="#hw12" x="2198"></use><use href="#hw36" x="2594"></use></svg></span></figcaption></figure>
 <div>
@@ -421,7 +485,7 @@ main,footer{position:relative;z-index:1}
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=window.gsap&&window.ScrollTrigger&&!reduce;
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const NAMES={kiki:'Kiki',delfi:'Delfi'};const NMHTML={"kiki": "<span class=\"sr\">Kiki</span><span class=\"hwt\" aria-hidden=\"true\"><svg class=\"hw\" viewBox=\"0 -959 2032 1366\" style=\"width:1.984em\"><use href=\"#hw9\" x=\"0\"/><use href=\"#hw4\" x=\"795\"/><use href=\"#hw10\" x=\"1049\"/><use href=\"#hw4\" x=\"1778\"/></svg></span>", "delfi": "<span class=\"sr\">Delfi</span><span class=\"hwt\" aria-hidden=\"true\"><svg class=\"hw\" viewBox=\"0 -959 2310 1366\" style=\"width:2.256em\"><use href=\"#hw24\" x=\"0\"/><use href=\"#hw2\" x=\"823\"/><use href=\"#hw14\" x=\"1258\"/><use href=\"#hw26\" x=\"1586\"/><use href=\"#hw4\" x=\"2056\"/></svg></span>"};
 
 // doodles: prepare stroke lengths
@@ -495,22 +559,36 @@ if(G){
  const drop=(el,d)=>gsap.fromTo(el,{opacity:0,y:-26,scale:1.04},{opacity:1,y:0,scale:1,duration:.9,ease:'back.out(1.6)',delay:d||0});
  const drawP=(p,d)=>gsap.to(p,{strokeDashoffset:0,duration:1.1,ease:'power2.inOut',delay:d||0});
 
+ // every page arrives like a sheet laid on the desk, then its things get stuck on it
+ const settle=(el,d)=>{const r=parseFloat(getComputedStyle(el).getPropertyValue('--r'))||0;
+  return gsap.fromTo(el,{opacity:0,y:-34,scale:1.1,'--r':(r+(r>=0?9:-9))+'deg'},{opacity:1,y:0,scale:1,'--r':r+'deg',duration:1.15,ease:'back.out(1.35)',delay:d||0})};
+ const stamp=(el,d)=>gsap.fromTo(el,{opacity:0,scale:1.7},{opacity:.86,scale:1,duration:.42,ease:'power4.in',delay:d||0,onComplete:()=>gsap.fromTo(el,{x:-1.5},{x:0,duration:.25,ease:'elastic.out(1,.3)'})});
+ const peel=(el,d)=>{const r=parseFloat(getComputedStyle(el).getPropertyValue('--r'))||0;
+  return gsap.fromTo(el,{opacity:0,y:40,'--r':(r+14)+'deg',transformOrigin:'50% 0%'},{opacity:1,y:0,'--r':r+'deg',duration:1,ease:'power3.out',delay:d||0})};
+ $$('main section:not(#inicio)').forEach(sec=>{
+  const wrap=$('.wrap',sec),tag=$('.pgtag',sec);
+  gsap.set(wrap,{opacity:0,y:60});if(tag)gsap.set(tag,{opacity:0,x:-20});
+  ScrollTrigger.create({trigger:sec,start:'top 82%',once:true,onEnter:()=>{
+   gsap.to(wrap,{opacity:1,y:0,duration:1.1,ease:'power3.out'});
+   if(tag)gsap.to(tag,{opacity:1,x:0,duration:.8,ease:'back.out(2)',delay:.1});
+   $$('.write',sec).forEach((el,i)=>write(el,.25+i*.22));
+   let k=0;
+   $$('[data-drop]',sec).forEach(el=>{const d=.3+(k++)*.1;
+    if(el.classList.contains('stamp'))stamp(el,.5+d*.6);
+    else if(el.closest('.posts'))peel(el,d);
+    else if(el.classList.contains('pol')||el.querySelector('.pol')||el.closest('.vids'))settle(el,d);
+    else drop(el,d)});
+   $$('.dd.draw path',sec).forEach((p,i)=>drawP(p,.9+i*.2));
+  }});
+ });
  // hero intro
  const hero=$('#inicio');
  write($('.name'),.15);
- $$('#inicio [data-drop]').forEach((el,i)=>drop(el,.5+i*.14));
+ $$('#inicio [data-drop]').forEach((el,i)=>el.classList.contains('pol')?settle(el,.45+i*.16):drop(el,.5+i*.14));
  write($('#inicio .note'),1.2);
  gsap.from('#inicio .sub,#inicio .tkts li',{y:14,opacity:0,duration:.8,stagger:.06,ease:'power3.out',delay:.9});
  $$('#inicio .dd.draw path').forEach(p=>drawP(p,1.6));
 
- // everything else, as you reach it
- $$('main section:not(#inicio)').forEach(sec=>{
-  ScrollTrigger.create({trigger:sec,start:'top 78%',once:true,onEnter:()=>{
-   $$('.write',sec).forEach((el,i)=>write(el,i*.25));
-   $$('[data-drop]',sec).forEach((el,i)=>drop(el,.1+i*.09));
-   $$('.dd.draw path',sec).forEach((p,i)=>drawP(p,.6+i*.2));
-  }});
- });
  ScrollTrigger.create({trigger:'footer',start:'top 85%',once:true,onEnter:()=>write($('footer .sign'))});
  // idle: the collage breathes, like paper in a breeze
  gsap.to('.coll .p1',{'--r':'-2.2deg',duration:4.5,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.2});
